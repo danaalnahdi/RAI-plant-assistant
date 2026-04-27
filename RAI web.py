@@ -207,8 +207,7 @@ with col2:
 
     if uploaded_file:
         with st.spinner("Analyzing your plant..."):
-            time.sleep(1.5) # محاكاة وقت التحليل
-            # استدعاء دالة التحليل الحقيقية هنا
+            time.sleep(1.5)
             plant_status, confidence = analyze_plant_logic(image)
 
         if plant_status == "Healthy":
@@ -239,39 +238,30 @@ with col2:
             recommendation = f"Your plant needs water. Add around {water_amount} ml carefully and avoid overwatering."
 
         st.markdown(f"""
-        <div class="fade-in">
-            <div style="
-                padding: 15px 20px;
-                border-radius: 18px;
-                background: {risk_bg};
-                color: {risk_color} !important;
-                font-weight: 700;
-                margin-bottom: 18px;
-            ">
-                Plant Status: {plant_status}
-            </div>
-
-            <div class="assistant-box" style="border-left: 7px solid {risk_color};">
-                <h4>RAI Recommendation</h4>
-                <p>{recommendation}</p>
-                <p><b>Recommended Water:</b> {water_amount} ml</p>
-                <p><b>Confidence:</b> {confidence}%</p>
-                <p><b>Tip:</b> Check the plant again after the suggested time to avoid unnecessary water use.</p>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
+<div class="fade-in">
+<div style="padding: 15px 20px; border-radius: 18px; background: {risk_bg}; color: {risk_color} !important; font-weight: 700; margin-bottom: 18px;">
+Plant Status: {plant_status}
+</div>
+<div class="assistant-box" style="border-left: 7px solid {risk_color};">
+<h4>RAI Recommendation</h4>
+<p>{recommendation}</p>
+<p><b>Recommended Water:</b> {water_amount} ml</p>
+<p><b>Confidence:</b> {confidence}%</p>
+<p><b>Tip:</b> Check the plant again after the suggested time to avoid unnecessary water use.</p>
+</div>
+</div>
+""", unsafe_allow_html=True)
 
     else:
         st.markdown("""
-        <div class="assistant-box" style="border-left: 7px solid #0E7C66;">
-            <h4>Hello, I’m RAI</h4>
-            <p>Upload a plant image and I will provide a smart watering recommendation.</p>
-            <p><b>Goal:</b> Less water waste, healthier plants.</p>
-        </div>
-        """, unsafe_allow_html=True)
+<div class="assistant-box" style="border-left: 7px solid #0E7C66;">
+<h4>Hello, I’m RAI</h4>
+<p>Upload a plant image and I will provide a smart watering recommendation.</p>
+<p><b>Goal:</b> Less water waste, healthier plants.</p>
+</div>
+""", unsafe_allow_html=True)
 
     st.markdown('</div>', unsafe_allow_html=True)
-
 # Sidebar Dashboard
 with st.sidebar:
     st.markdown('<div class="sidebar-title">RAI Dashboard</div>', unsafe_allow_html=True)
